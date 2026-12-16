@@ -34,10 +34,10 @@ def _eval(expr: str, env: dict):
         v = env.get(m.group(0), env.get(m.group(0).lower()))
         return str(v) if isinstance(v, int) else "X"
     e = re.sub(r"[A-Za-z_][A-Za-z0-9_$]*", sub, e)
-    e = e.replace("$clog2", "").replace("**", "^")
+    e = e.replace("$clog2", "")
     if "X" in e or not re.fullmatch(r"[\d\s+\-*/()%^]+", e):
         return None
-    e = e.replace("^", "**").replace("/", "//")
+    e = e.replace("/", "//")
     try:
         v = eval(e, {"__builtins__": {}}, {})  # digits and operators only (checked above)
         return int(v)
